@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="SecureVault.Core\SecureVault.Core.csproj" />
+  <Project Path="SecureVault.App\SecureVault.App.csproj" />
+  <Project Path="SecureVault.Tests\SecureVault.Tests.csproj" />
+  <Project Path="SecureVault.UnitTests\SecureVault.UnitTests.csproj" />
+</Solution>

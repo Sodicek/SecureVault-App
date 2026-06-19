@@ -1,0 +1,1139 @@
+<Window x:Class="SecureVault.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SecureVault" Height="820" Width="1180" MinHeight="720" MinWidth="1040"
+        WindowStartupLocation="CenterScreen" Background="{DynamicResource AppBackground}">
+    <Window.Resources>
+
+        <!-- ── Palette ── -->
+        <SolidColorBrush x:Key="AppBackground"   Color="#0B0E17"/>
+        <SolidColorBrush x:Key="SidebarBg"        Color="#080B12"/>
+        <SolidColorBrush x:Key="PanelBackground" Color="#111827"/>
+        <SolidColorBrush x:Key="PanelAlt"        Color="#1A2236"/>
+        <SolidColorBrush x:Key="TextPrimary"      Color="#E2E8F5"/>
+        <SolidColorBrush x:Key="TextMuted"        Color="#6B7A96"/>
+        <SolidColorBrush x:Key="Accent"           Color="#4F9AFF"/>
+        <SolidColorBrush x:Key="AccentDark"       Color="#2563EB"/>
+        <SolidColorBrush x:Key="Danger"           Color="#FF5C6A"/>
+        <SolidColorBrush x:Key="Success"          Color="#34D399"/>
+        <SolidColorBrush x:Key="Warning"          Color="#FBBF24"/>
+        <SolidColorBrush x:Key="InputBorder"      Color="#1E2D45"/>
+        <SolidColorBrush x:Key="NavActive"        Color="#1C3460"/>
+        <SolidColorBrush x:Key="NavHover"         Color="#131F38"/>
+
+        <!-- ── TextBlock ── -->
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="TextWrapping" Value="NoWrap"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+
+        <!-- ── TextBox ── -->
+        <Style TargetType="TextBox">
+            <Setter Property="Margin" Value="0,4,0,12"/>
+            <Setter Property="Padding" Value="12,9"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="Background" Value="{DynamicResource PanelAlt}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource InputBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CaretBrush" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="SelectionBrush" Value="{DynamicResource AccentDark}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Hidden"/>
+            <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Hidden"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Top"
+                                          HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
+                                          VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentDark}"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#2A3D5A"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ── PasswordBox ── -->
+        <Style TargetType="PasswordBox">
+            <Setter Property="Margin" Value="0,4,0,12"/>
+            <Setter Property="Padding" Value="12,9"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="Background" Value="{DynamicResource PanelAlt}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource InputBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="PasswordBox">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Top"
+                                          HorizontalScrollBarVisibility="Hidden"
+                                          VerticalScrollBarVisibility="Hidden"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentDark}"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#2A3D5A"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ── Button ── -->
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="Background" Value="#1A2640"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="BorderBrush" Value="#2A3D55"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#243352"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#3A5578"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#0F1A30"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Background" Value="#0E1625"/>
+                                <Setter Property="Foreground" Value="#2A3A55"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ── PrimaryButton ── -->
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Padding" Value="16,9"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Color="#3B82F6" Offset="0"/>
+                                    <GradientStop Color="#2563EB" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background">
+                                    <Setter.Value>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Color="#60A5FA" Offset="0"/>
+                                            <GradientStop Color="#3B82F6" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#1D4ED8"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Background" Value="#1A2840"/>
+                                <Setter Property="Foreground" Value="#3A5070"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ── DangerButton ── -->
+        <Style x:Key="DangerButton" TargetType="Button">
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="Background" Value="#2A1218"/>
+            <Setter Property="Foreground" Value="#FF7070"/>
+            <Setter Property="BorderBrush" Value="#5A1E24"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#3D1820"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#7A2A32"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#1A0C10"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ── CheckBox ── -->
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="Margin" Value="0,0,16,10"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <StackPanel Orientation="Horizontal">
+                            <Border x:Name="Bd" Width="18" Height="18"
+                                    Background="{DynamicResource PanelAlt}"
+                                    BorderBrush="{DynamicResource InputBorder}"
+                                    BorderThickness="1.5" CornerRadius="4"
+                                    VerticalAlignment="Center">
+                                <TextBlock x:Name="Check" Text="✓"
+                                           FontSize="11" FontWeight="Bold"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           Foreground="#FFFFFF" Visibility="Collapsed"/>
+                            </Border>
+                            <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Center"
+                                              RecognizesAccessKey="True"/>
+                        </StackPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AccentDark}"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentDark}"/>
+                                <Setter TargetName="Check" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ── ListBox ── -->
+        <Style TargetType="ListBox">
+            <Setter Property="Background" Value="{DynamicResource PanelBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource InputBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="4"/>
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ScrollViewer Padding="{TemplateBinding Padding}"
+                                          HorizontalScrollBarVisibility="Disabled">
+                                <ItemsPresenter/>
+                            </ScrollViewer>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ── ListBoxItem ── -->
+        <Style TargetType="ListBoxItem">
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="Margin" Value="2,1"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="Bd" Background="Transparent"
+                                CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource NavHover}"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource NavActive}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Accent}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ── ComboBox base ── -->
+        <Style TargetType="ComboBox">
+            <Setter Property="Margin" Value="0,4,0,12"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="Background" Value="{DynamicResource PanelAlt}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource InputBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="Background" Value="{DynamicResource PanelBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="Padding" Value="10,8"/>
+        </Style>
+
+        <!-- ── ProgressBar ── -->
+        <Style TargetType="ProgressBar">
+            <Setter Property="Height" Value="6"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="{DynamicResource Accent}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ProgressBar">
+                        <Grid>
+                            <Border x:Name="PART_Track" Background="#1E2D45" CornerRadius="3"/>
+                            <Border x:Name="PART_Indicator" HorizontalAlignment="Left" CornerRadius="3"
+                                    Background="{TemplateBinding Foreground}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ── Sidebar RadioButton nav item ── -->
+        <Style x:Key="SidebarNavItem" TargetType="RadioButton">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextMuted}"/>
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Bd" Background="Transparent"
+                                CornerRadius="8" Margin="8,2,8,2" Padding="12,0">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource NavActive}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Accent}"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource NavHover}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ── Named text styles ── -->
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="Margin" Value="0,0,0,18"/>
+        </Style>
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextMuted}"/>
+            <Setter Property="Margin" Value="0,0,0,3"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ═══════════════ MAIN AREA ═══════════════ -->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ─── SIDEBAR ─── -->
+            <Border x:Name="SidebarPanel" Grid.Column="0" Width="220"
+                    Background="{DynamicResource SidebarBg}"
+                    Visibility="Collapsed">
+                <DockPanel LastChildFill="False">
+
+                    <!-- Branding -->
+                    <StackPanel DockPanel.Dock="Top" Margin="22,28,22,20">
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xEA18;"
+                                   FontSize="28" Foreground="{DynamicResource Accent}" Margin="0,0,0,10"/>
+                        <TextBlock Text="SecureVault" FontSize="20" FontWeight="Bold"
+                                   Foreground="{DynamicResource TextPrimary}"/>
+                        <TextBlock Text="Local encrypted vault" FontSize="11"
+                                   Foreground="{DynamicResource TextMuted}" Margin="0,3,0,0"/>
+                    </StackPanel>
+
+                    <Border DockPanel.Dock="Top" Height="1"
+                            Background="{DynamicResource InputBorder}" Margin="16,0,16,12"/>
+
+                    <!-- Nav items -->
+                    <StackPanel DockPanel.Dock="Top">
+                        <RadioButton x:Name="NavDashboard" GroupName="SidebarNav"
+                                     Style="{StaticResource SidebarNavItem}"
+                                     IsChecked="True" Checked="SidebarNav_Checked" Tag="0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE80F;"
+                                           FontSize="14" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Dashboard" FontSize="13" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="NavVault" GroupName="SidebarNav"
+                                     Style="{StaticResource SidebarNavItem}"
+                                     Checked="SidebarNav_Checked" Tag="1">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72E;"
+                                           FontSize="14" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Vault" FontSize="13" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="NavGenerator" GroupName="SidebarNav"
+                                     Style="{StaticResource SidebarNavItem}"
+                                     Checked="SidebarNav_Checked" Tag="2">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8D7;"
+                                           FontSize="14" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Generator" FontSize="13" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="NavHealth" GroupName="SidebarNav"
+                                     Style="{StaticResource SidebarNavItem}"
+                                     Checked="SidebarNav_Checked" Tag="3">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xEB51;"
+                                           FontSize="14" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Health" FontSize="13" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="NavNotes" GroupName="SidebarNav"
+                                     Style="{StaticResource SidebarNavItem}"
+                                     Checked="SidebarNav_Checked" Tag="4">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70B;"
+                                           FontSize="14" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Secure Notes" FontSize="13" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="NavSettings" GroupName="SidebarNav"
+                                     Style="{StaticResource SidebarNavItem}"
+                                     Checked="SidebarNav_Checked" Tag="5">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE713;"
+                                           FontSize="14" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Settings" FontSize="13" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+                    </StackPanel>
+
+                    <!-- Footer -->
+                    <StackPanel DockPanel.Dock="Bottom" Margin="12,0,12,20">
+                        <Border Height="1" Background="{DynamicResource InputBorder}" Margin="8,0,8,14"/>
+                        <TextBlock x:Name="VaultStatusText" FontSize="11"
+                                   Foreground="{DynamicResource TextMuted}"
+                                   TextWrapping="Wrap" Margin="8,0,8,10"/>
+                        <Button x:Name="LockButton" Content="Lock Vault"
+                                Click="LockButton_Click" Visibility="Collapsed"
+                                HorizontalAlignment="Stretch" Margin="0"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- ─── CONTENT ─── -->
+            <Grid Grid.Column="1">
+
+                <!-- Lock screen -->
+                <Grid x:Name="LockedPanel" Background="{DynamicResource AppBackground}">
+                    <Border Background="{DynamicResource PanelBackground}"
+                            CornerRadius="14" Padding="44,40"
+                            MaxWidth="460" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#000000" BlurRadius="60" Opacity="0.55" ShadowDepth="0"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xEA18;"
+                                       FontSize="44" HorizontalAlignment="Center"
+                                       Foreground="{DynamicResource Accent}" Margin="0,0,0,18"/>
+                            <TextBlock x:Name="WelcomeTitle" Text="Create your local vault"
+                                       FontSize="24" FontWeight="Bold"
+                                       HorizontalAlignment="Center"
+                                       TextAlignment="Center" Margin="0,0,0,8"/>
+                            <TextBlock x:Name="WelcomeDescription"
+                                       Text="Your vault is encrypted on this device with a master password. There is no recovery if you forget it."
+                                       Foreground="{DynamicResource TextMuted}"
+                                       HorizontalAlignment="Center" TextAlignment="Center"
+                                       TextWrapping="Wrap" Margin="0,0,0,28"/>
+
+                            <TextBlock Text="MASTER PASSWORD" Style="{StaticResource FieldLabel}"/>
+                            <PasswordBox x:Name="MasterPasswordBox" KeyDown="MasterPasswordBox_KeyDown"
+                                         PasswordChanged="MasterPasswordBox_PasswordChanged"/>
+
+                            <TextBlock x:Name="ConfirmPasswordLabel"
+                                       Text="CONFIRM MASTER PASSWORD" Style="{StaticResource FieldLabel}"/>
+                            <PasswordBox x:Name="ConfirmMasterPasswordBox" KeyDown="MasterPasswordBox_KeyDown"/>
+
+                            <TextBlock x:Name="AuthErrorText" Foreground="{DynamicResource Danger}"
+                                       TextWrapping="Wrap" Margin="0,0,0,14" FontSize="12"/>
+
+                            <Button x:Name="UnlockCreateButton" Content="Create Vault"
+                                    Style="{StaticResource PrimaryButton}"
+                                    HorizontalAlignment="Stretch"
+                                    Padding="16,12" Margin="0"
+                                    Click="UnlockCreateButton_Click"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Main tabs (strip hidden — sidebar drives selection) -->
+                <TabControl x:Name="MainTabs" Visibility="Collapsed"
+                            Background="Transparent" BorderThickness="0"
+                            SelectionChanged="MainTabs_SelectionChanged">
+                    <TabControl.Template>
+                        <ControlTemplate TargetType="TabControl">
+                            <Grid>
+                                <ContentPresenter x:Name="PART_SelectedContentHost"
+                                                  ContentSource="SelectedContent"/>
+                            </Grid>
+                        </ControlTemplate>
+                    </TabControl.Template>
+
+                    <!-- ══ DASHBOARD ══ -->
+                    <TabItem Header="Dashboard">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel Margin="32,28,32,28">
+                                <TextBlock Text="Dashboard" Style="{StaticResource SectionTitle}"/>
+
+                                <!-- Stat cards -->
+                                <WrapPanel Margin="0,0,0,22">
+                                    <Border Background="{DynamicResource PanelBackground}" CornerRadius="12"
+                                            Padding="22,18" Width="195" Margin="0,0,14,14">
+                                        <StackPanel>
+                                            <TextBlock x:Name="TotalCountText" FontSize="38" FontWeight="Bold"
+                                                       Foreground="{DynamicResource Accent}"/>
+                                            <TextBlock Text="credentials" FontSize="12"
+                                                       Foreground="{DynamicResource TextMuted}"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Background="{DynamicResource PanelBackground}" CornerRadius="12"
+                                            Padding="22,18" Width="195" Margin="0,0,14,14">
+                                        <StackPanel>
+                                            <TextBlock x:Name="WeakCountText" FontSize="38" FontWeight="Bold"
+                                                       Foreground="{DynamicResource Danger}"/>
+                                            <TextBlock Text="weak passwords" FontSize="12"
+                                                       Foreground="{DynamicResource TextMuted}"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Background="{DynamicResource PanelBackground}" CornerRadius="12"
+                                            Padding="22,18" Width="195" Margin="0,0,14,14">
+                                        <StackPanel>
+                                            <TextBlock x:Name="ReusedCountText" FontSize="38" FontWeight="Bold"
+                                                       Foreground="{DynamicResource Warning}"/>
+                                            <TextBlock Text="reused groups" FontSize="12"
+                                                       Foreground="{DynamicResource TextMuted}"/>
+                                        </StackPanel>
+                                    </Border>
+                                </WrapPanel>
+
+                                <!-- Quick actions card -->
+                                <Border Background="{DynamicResource PanelBackground}" CornerRadius="12"
+                                        Padding="22,18" Margin="0,0,0,24">
+                                    <DockPanel>
+                                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal"
+                                                    HorizontalAlignment="Right" VerticalAlignment="Center">
+                                            <Button Content="Generate Password" Style="{StaticResource PrimaryButton}"
+                                                    Click="GoGenerator_Click"/>
+                                            <Button Content="Add Credential" Click="NewCredential_Click"/>
+                                        </StackPanel>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="Quick actions" FontSize="15" FontWeight="SemiBold"
+                                                       Margin="0,0,0,4"/>
+                                            <TextBlock Text="Vault data stays local, encrypted as AES-256-GCM."
+                                                       FontSize="12" Foreground="{DynamicResource TextMuted}"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+
+                                <!-- Favourites / Recents -->
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                        <TextBlock Text="Favorites" FontSize="14" FontWeight="SemiBold"
+                                                   Margin="0,0,0,8"/>
+                                        <ListBox x:Name="FavoritesList" Height="180" DisplayMemberPath="Title"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                                        <TextBlock Text="Recently Used" FontSize="14" FontWeight="SemiBold"
+                                                   Margin="0,0,0,8"/>
+                                        <ListBox x:Name="RecentList" Height="180" DisplayMemberPath="Title"/>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </TabItem>
+
+                    <!-- ══ VAULT ══ -->
+                    <TabItem Header="Vault">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="290"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Credential list panel -->
+                            <Border Grid.Column="0" Background="{DynamicResource PanelBackground}"
+                                    BorderBrush="{DynamicResource InputBorder}" BorderThickness="0,0,1,0">
+                                <DockPanel Margin="12,16,12,12" LastChildFill="True">
+                                    <TextBlock DockPanel.Dock="Top" Text="Vault"
+                                               FontSize="17" FontWeight="SemiBold" Margin="2,0,0,12"/>
+                                    <TextBox DockPanel.Dock="Top" x:Name="SearchBox"
+                                             TextChanged="SearchBox_TextChanged"
+                                             ToolTip="Search title, username, URL, notes, or tags"/>
+                                    <ComboBox DockPanel.Dock="Top" x:Name="TagFilterCombo"
+                                              SelectionChanged="TagFilterCombo_SelectionChanged"/>
+                                    <ComboBox DockPanel.Dock="Top" x:Name="SortCombo"
+                                              Margin="0,0,0,8"
+                                              SelectionChanged="SortCombo_SelectionChanged"/>
+                                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                                        <Button Content="New" Style="{StaticResource PrimaryButton}"
+                                                Click="NewCredential_Click"/>
+                                        <Button Content="Delete" Style="{StaticResource DangerButton}"
+                                                Click="DeleteCredential_Click"/>
+                                    </StackPanel>
+                                    <TextBlock DockPanel.Dock="Top" x:Name="SearchStatusText"
+                                               Foreground="{DynamicResource TextMuted}" FontSize="11"
+                                               Margin="2,0,0,8"/>
+                                    <TextBlock DockPanel.Dock="Bottom" x:Name="EmptyStateText"
+                                               Text="No credentials yet. Add your first login."
+                                               Foreground="{DynamicResource TextMuted}"
+                                               TextWrapping="Wrap" FontSize="12" Margin="2,8,0,0"/>
+                                    <ListBox x:Name="CredentialList"
+                                             SelectionChanged="CredentialList_SelectionChanged">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Margin="0,2,0,2">
+                                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold"
+                                                               FontSize="13" TextTrimming="CharacterEllipsis"/>
+                                                    <TextBlock Text="{Binding Username}" FontSize="11"
+                                                               Foreground="{DynamicResource TextMuted}"
+                                                               TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </DockPanel>
+                            </Border>
+
+                            <!-- Credential detail -->
+                            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                                <Grid Margin="26,20,26,26">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Left column -->
+                                    <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                                        <TextBlock Text="Credential" Style="{StaticResource SectionTitle}"/>
+                                        <TextBlock x:Name="FaviconText" Text="Icon: -"
+                                                   Foreground="{DynamicResource TextMuted}" FontSize="12"
+                                                   Margin="0,0,0,14"/>
+
+                                        <TextBlock Text="TITLE" Style="{StaticResource FieldLabel}"/>
+                                        <TextBox x:Name="TitleBox" TextChanged="CredentialFieldChanged"/>
+
+                                        <TextBlock Text="USERNAME OR EMAIL" Style="{StaticResource FieldLabel}"/>
+                                        <TextBox x:Name="UsernameBox" TextChanged="CredentialFieldChanged"/>
+
+                                        <TextBlock Text="PASSWORD" Style="{StaticResource FieldLabel}"/>
+                                        <Grid Margin="0,4,0,4">
+                                            <PasswordBox x:Name="HiddenPasswordBox" Margin="0"
+                                                         PasswordChanged="HiddenPasswordBox_PasswordChanged"/>
+                                            <TextBox x:Name="PasswordBoxPlain" Margin="0"
+                                                     Visibility="Collapsed"
+                                                     TextChanged="PasswordBoxPlain_TextChanged"/>
+                                        </Grid>
+                                        <CheckBox x:Name="RevealPasswordCheck" Content="Reveal password"
+                                                  Checked="RevealPasswordCheck_Changed"
+                                                  Unchecked="RevealPasswordCheck_Changed"/>
+                                        <ProgressBar x:Name="CredentialStrengthBar" Height="5"
+                                                     Maximum="5" Value="0" Margin="0,2,0,4"/>
+                                        <TextBlock x:Name="CredentialStrengthText" FontSize="11"
+                                                   Foreground="{DynamicResource TextMuted}" Margin="0,0,0,14"/>
+
+                                        <WrapPanel Margin="0,0,0,10">
+                                            <Button Content="Copy username" Click="CopyUsername_Click"/>
+                                            <Button Content="Copy password" Click="CopyPassword_Click"/>
+                                        </WrapPanel>
+                                        <WrapPanel Margin="0,0,0,16">
+                                            <Button Content="Use generated" Click="UseGenerated_Click"/>
+                                            <Button Content="Check breach" Click="CheckCredentialBreach_Click"/>
+                                        </WrapPanel>
+
+                                        <TextBlock Text="URL" Style="{StaticResource FieldLabel}"/>
+                                        <TextBox x:Name="UrlBox" TextChanged="CredentialFieldChanged"/>
+                                        <Button Content="Open URL" Click="OpenUrl_Click"
+                                                HorizontalAlignment="Left" Margin="0,0,0,16"/>
+
+                                        <CheckBox x:Name="FavoriteBox" Content="Mark as favorite"
+                                                  Checked="CredentialFieldChanged" Unchecked="CredentialFieldChanged"/>
+                                    </StackPanel>
+
+                                    <!-- Right column -->
+                                    <StackPanel Grid.Column="1" Margin="16,0,0,0">
+                                        <TextBlock Text="&#8203;" Style="{StaticResource SectionTitle}"/>
+
+                                        <TextBlock Text="NOTES" Style="{StaticResource FieldLabel}"/>
+                                        <TextBox x:Name="NotesBox" Height="120"
+                                                 AcceptsReturn="True" TextWrapping="Wrap"
+                                                 ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                                 TextChanged="CredentialFieldChanged"/>
+
+                                        <TextBlock Text="TAGS (COMMA-SEPARATED)" Style="{StaticResource FieldLabel}"/>
+                                        <TextBox x:Name="TagsBox" TextChanged="CredentialFieldChanged"/>
+
+                                        <TextBlock Text="AUTHENTICATOR SECRET (TOTP, BASE32)"
+                                                   Style="{StaticResource FieldLabel}"/>
+                                        <TextBox x:Name="TotpSecretBox"
+                                                 TextChanged="TotpSecretBox_TextChanged"
+                                                 ToolTip="Paste a base32 secret or an otpauth:// URI from your authenticator app."/>
+
+                                        <!-- TOTP live display -->
+                                        <Border x:Name="TotpCodePanel" Visibility="Collapsed"
+                                                Background="{DynamicResource PanelAlt}"
+                                                CornerRadius="8" Padding="14,12" Margin="0,0,0,14">
+                                            <StackPanel>
+                                                <DockPanel Margin="0,0,0,10">
+                                                    <TextBlock x:Name="TotpCountdownText"
+                                                               DockPanel.Dock="Right"
+                                                               VerticalAlignment="Center"
+                                                               Foreground="{DynamicResource TextMuted}"
+                                                               FontSize="12"/>
+                                                    <TextBlock x:Name="TotpCodeText"
+                                                               FontFamily="Consolas"
+                                                               FontSize="26" FontWeight="Bold"
+                                                               Foreground="{DynamicResource Accent}"/>
+                                                </DockPanel>
+                                                <Button Content="Copy TOTP code" Click="CopyTotp_Click"
+                                                        HorizontalAlignment="Left"/>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <TextBlock x:Name="EntryMetaText"
+                                                   Foreground="{DynamicResource TextMuted}"
+                                                   FontSize="11" TextWrapping="Wrap" Margin="0,0,0,3"/>
+                                        <TextBlock x:Name="LastUsedText"
+                                                   Foreground="{DynamicResource TextMuted}"
+                                                   FontSize="11" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                                        <TextBlock x:Name="CredentialBreachText"
+                                                   Foreground="{DynamicResource TextMuted}"
+                                                   FontSize="12" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                                        <TextBlock x:Name="ValidationText"
+                                                   Foreground="{DynamicResource Danger}"
+                                                   FontSize="12" TextWrapping="Wrap" Margin="0,0,0,14"/>
+
+                                        <WrapPanel HorizontalAlignment="Left">
+                                            <Button Content="Save Credential"
+                                                    Style="{StaticResource PrimaryButton}"
+                                                    Click="SaveCredential_Click"/>
+                                            <Button Content="Duplicate" Click="DuplicateCredential_Click"/>
+                                            <Button Content="View History" Click="ShowPasswordHistory_Click"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Grid>
+                            </ScrollViewer>
+                        </Grid>
+                    </TabItem>
+
+                    <!-- ══ GENERATOR ══ -->
+                    <TabItem Header="Generator">
+                        <Grid Margin="32,28,32,28">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="360"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" Background="{DynamicResource PanelBackground}"
+                                    CornerRadius="12" Padding="24,22">
+                                <StackPanel>
+                                    <TextBlock Text="Generator" Style="{StaticResource SectionTitle}"/>
+                                    <TextBlock Text="PRESET" Style="{StaticResource FieldLabel}"/>
+                                    <ComboBox x:Name="PresetCombo" SelectionChanged="PresetCombo_SelectionChanged"/>
+                                    <TextBlock Text="LENGTH" Style="{StaticResource FieldLabel}"/>
+                                    <Slider x:Name="LengthSlider" Minimum="8" Maximum="64" Value="24"
+                                            TickFrequency="1" IsSnapToTickEnabled="True"
+                                            ValueChanged="GeneratorOptionsChanged" Margin="0,4,0,4"/>
+                                    <TextBlock x:Name="LengthText" Foreground="{DynamicResource TextMuted}"
+                                               FontSize="12" Margin="0,2,0,16"/>
+                                    <WrapPanel Margin="0,0,0,18">
+                                        <CheckBox x:Name="UppercaseCheck" Content="A–Z" IsChecked="True"
+                                                  Checked="GeneratorOptionsChanged" Unchecked="GeneratorOptionsChanged"/>
+                                        <CheckBox x:Name="LowercaseCheck" Content="a–z" IsChecked="True"
+                                                  Checked="GeneratorOptionsChanged" Unchecked="GeneratorOptionsChanged"/>
+                                        <CheckBox x:Name="DigitsCheck" Content="0–9" IsChecked="True"
+                                                  Checked="GeneratorOptionsChanged" Unchecked="GeneratorOptionsChanged"/>
+                                        <CheckBox x:Name="SymbolsCheck" Content="Symbols" IsChecked="True"
+                                                  Checked="GeneratorOptionsChanged" Unchecked="GeneratorOptionsChanged"/>
+                                        <CheckBox x:Name="SimilarCheck" Content="Exclude similar" IsChecked="True"
+                                                  Checked="GeneratorOptionsChanged" Unchecked="GeneratorOptionsChanged"/>
+                                    </WrapPanel>
+                                    <WrapPanel>
+                                        <Button Content="Regenerate" Style="{StaticResource PrimaryButton}"
+                                                Click="Regenerate_Click"/>
+                                        <Button Content="Copy" Click="CopyGenerated_Click"/>
+                                        <Button Content="Passphrase" Click="Passphrase_Click"/>
+                                        <Button Content="Check breach" Click="CheckGeneratedBreach_Click"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="1" Background="{DynamicResource PanelBackground}"
+                                    CornerRadius="12" Padding="24,22" Margin="16,0,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="Generated Password" Style="{StaticResource SectionTitle}"/>
+                                    <Border Background="{DynamicResource PanelAlt}" CornerRadius="8"
+                                            Padding="16,14" Margin="0,0,0,14">
+                                        <TextBox x:Name="GeneratedPasswordBox" FontFamily="Consolas"
+                                                 FontSize="20" Background="Transparent"
+                                                 BorderThickness="0" Margin="0" Padding="0"
+                                                 IsReadOnly="True" TextWrapping="Wrap"
+                                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+                                    </Border>
+                                    <ProgressBar x:Name="StrengthBar" Height="8" Maximum="5" Margin="0,0,0,8"/>
+                                    <TextBlock x:Name="StrengthText" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                                    <TextBlock x:Name="EntropyText" Foreground="{DynamicResource TextMuted}"
+                                               FontSize="12" Margin="0,0,0,12"/>
+                                    <TextBlock x:Name="GeneratorWarningText"
+                                               Foreground="{DynamicResource TextMuted}" FontSize="12"
+                                               TextWrapping="Wrap" Margin="0,0,0,4"/>
+                                    <TextBlock x:Name="GeneratorBreachText"
+                                               Foreground="{DynamicResource TextMuted}" FontSize="12"
+                                               TextWrapping="Wrap" Margin="0,14,0,0"/>
+                                    <TextBlock Text="Session history" FontSize="14" FontWeight="SemiBold"
+                                               Margin="0,20,0,8"/>
+                                    <ListBox x:Name="GeneratorHistoryList" Height="160"
+                                             FontFamily="Consolas" FontSize="12"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </TabItem>
+
+                    <!-- ══ HEALTH ══ -->
+                    <TabItem Header="Health">
+                        <Grid Margin="32,28,32,28">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                <TextBlock Text="Weak" FontSize="16" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource Danger}" Margin="0,0,0,10"/>
+                                <Grid>
+                                    <ListBox x:Name="WeakList" Height="560"
+                                             SelectionChanged="HealthCredential_SelectionChanged">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis"/>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                    <TextBlock x:Name="WeakEmptyText" Text="No weak passwords — great job!"
+                                               Foreground="{DynamicResource TextMuted}" FontSize="12"
+                                               TextWrapping="Wrap" Margin="14" VerticalAlignment="Top"
+                                               IsHitTestVisible="False" Visibility="Collapsed"/>
+                                </Grid>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="5,0,5,0">
+                                <TextBlock Text="Reused" FontSize="16" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource Warning}" Margin="0,0,0,10"/>
+                                <Grid>
+                                    <ListBox x:Name="ReusedList" Height="560"
+                                             SelectionChanged="HealthCredential_SelectionChanged">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis"/>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                    <TextBlock x:Name="ReusedEmptyText" Text="No reused passwords."
+                                               Foreground="{DynamicResource TextMuted}" FontSize="12"
+                                               TextWrapping="Wrap" Margin="14" VerticalAlignment="Top"
+                                               IsHitTestVisible="False" Visibility="Collapsed"/>
+                                </Grid>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Margin="5,0,5,0">
+                                <TextBlock Text="Old or Duplicate" FontSize="16" FontWeight="SemiBold"
+                                           Margin="0,0,0,10"/>
+                                <Grid>
+                                    <ListBox x:Name="OldList" Height="560"
+                                             SelectionChanged="HealthCredential_SelectionChanged">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Border Background="{DynamicResource PanelAlt}" CornerRadius="3"
+                                                            Padding="4,1" Margin="0,0,7,0" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding Label}" FontSize="9" FontWeight="Bold"
+                                                                   Foreground="{DynamicResource TextMuted}"/>
+                                                    </Border>
+                                                    <TextBlock Text="{Binding Entry.Title}" TextTrimming="CharacterEllipsis"
+                                                               VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                    <TextBlock x:Name="OldEmptyText" Text="No old or duplicate entries."
+                                               Foreground="{DynamicResource TextMuted}" FontSize="12"
+                                               TextWrapping="Wrap" Margin="14" VerticalAlignment="Top"
+                                               IsHitTestVisible="False" Visibility="Collapsed"/>
+                                </Grid>
+                            </StackPanel>
+                            <StackPanel Grid.Column="3" Margin="10,0,0,0">
+                                <TextBlock Text="Known Breaches" FontSize="16" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource Danger}" Margin="0,0,0,10"/>
+                                <WrapPanel Margin="0,0,0,10">
+                                    <Button x:Name="ScanVaultButton" Content="Scan vault"
+                                            Style="{StaticResource PrimaryButton}"
+                                            Click="ScanVaultBreaches_Click"/>
+                                </WrapPanel>
+                                <Grid>
+                                    <ListBox x:Name="BreachedList" Height="502"/>
+                                    <TextBlock x:Name="BreachedEmptyText"
+                                               Text="Run a scan to check all saved passwords against the HIBP breach database."
+                                               Foreground="{DynamicResource TextMuted}" FontSize="12"
+                                               TextWrapping="Wrap" Margin="14" VerticalAlignment="Top"
+                                               IsHitTestVisible="False" Visibility="Visible"/>
+                                </Grid>
+                            </StackPanel>
+                        </Grid>
+                    </TabItem>
+
+                    <!-- ══ SECURE NOTES ══ -->
+                    <TabItem Header="Secure Notes">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="270"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" Background="{DynamicResource PanelBackground}"
+                                    BorderBrush="{DynamicResource InputBorder}" BorderThickness="0,0,1,0">
+                                <DockPanel Margin="12,16,12,12" LastChildFill="True">
+                                    <TextBlock DockPanel.Dock="Top" Text="Secure Notes"
+                                               FontSize="17" FontWeight="SemiBold" Margin="2,0,0,12"/>
+                                    <TextBox DockPanel.Dock="Top" x:Name="NoteSearchBox"
+                                             TextChanged="NoteSearchBox_TextChanged"
+                                             ToolTip="Search notes by title or body"/>
+                                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+                                        <Button Content="New Note" Style="{StaticResource PrimaryButton}"
+                                                Click="NewNote_Click"/>
+                                        <Button Content="Delete" Style="{StaticResource DangerButton}"
+                                                Click="DeleteNote_Click"/>
+                                    </StackPanel>
+                                    <ListBox x:Name="NoteList" DisplayMemberPath="Title"
+                                             SelectionChanged="NoteList_SelectionChanged"/>
+                                </DockPanel>
+                            </Border>
+
+                            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                                <StackPanel Margin="28,24,28,28">
+                                    <TextBlock Text="Secure Note" Style="{StaticResource SectionTitle}"/>
+                                    <TextBlock Text="TITLE" Style="{StaticResource FieldLabel}"/>
+                                    <TextBox x:Name="NoteTitleBox" TextChanged="NoteFieldChanged"/>
+                                    <TextBlock Text="BODY" Style="{StaticResource FieldLabel}"/>
+                                    <TextBox x:Name="NoteBodyBox" Height="380"
+                                             AcceptsReturn="True" TextWrapping="Wrap"
+                                             ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                             TextChanged="NoteFieldChanged"/>
+                                    <CheckBox x:Name="NoteFavoriteBox" Content="Mark as favorite"
+                                              Margin="0,8,0,18"
+                                              Checked="NoteFieldChanged" Unchecked="NoteFieldChanged"/>
+                                    <Button Content="Save Note" Style="{StaticResource PrimaryButton}"
+                                            HorizontalAlignment="Left" Click="SaveNote_Click"/>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Grid>
+                    </TabItem>
+
+                    <!-- ══ SETTINGS ══ -->
+                    <TabItem Header="Settings">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel Margin="32,28,32,28" MaxWidth="700">
+                                <TextBlock Text="Settings" Style="{StaticResource SectionTitle}"/>
+
+                                <!-- Appearance -->
+                                <Border Background="{DynamicResource PanelBackground}" CornerRadius="12"
+                                        Padding="22,20" Margin="0,0,0,14">
+                                    <StackPanel>
+                                        <TextBlock Text="Appearance" FontSize="14" FontWeight="SemiBold"
+                                                   Margin="0,0,0,14"/>
+                                        <CheckBox x:Name="LightModeCheck" Content="Light mode"
+                                                  Checked="SettingsChanged" Unchecked="SettingsChanged"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Security -->
+                                <Border Background="{DynamicResource PanelBackground}" CornerRadius="12"
+                                        Padding="22,20" Margin="0,0,0,14">
+                                    <StackPanel>
+                                        <TextBlock Text="Security" FontSize="14" FontWeight="SemiBold"
+                                                   Margin="0,0,0,14"/>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                                                <TextBlock Text="AUTO-LOCK MINUTES" Style="{StaticResource FieldLabel}"/>
+                                                <TextBox x:Name="AutoLockBox" TextChanged="SettingsNumericChanged"
+                                                         ToolTip="1 – 120 minutes"/>
+                                                <TextBlock Text="OLD PASSWORD THRESHOLD (DAYS)" Style="{StaticResource FieldLabel}"/>
+                                                <TextBox x:Name="OldPasswordDaysBox" TextChanged="SettingsNumericChanged"
+                                                         ToolTip="30 – 3650 days"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                                                <TextBlock Text="CLIPBOARD CLEAR SECONDS" Style="{StaticResource FieldLabel}"/>
+                                                <TextBox x:Name="ClipboardTimeoutBox" TextChanged="SettingsNumericChanged"
+                                                         ToolTip="5 – 300 seconds"/>
+                                                <TextBlock Text="PBKDF2 ITERATIONS" Style="{StaticResource FieldLabel}"/>
+                                                <TextBox x:Name="KdfIterationsBox" TextChanged="SettingsNumericChanged"
+                                                         ToolTip="310000 – 2000000"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <WrapPanel Margin="0,4,0,14">
+                                            <CheckBox x:Name="LockOnMinimizeCheck"
+                                                      Content="Lock on minimize or system suspend"
+                                                      Checked="SettingsChanged" Unchecked="SettingsChanged"/>
+                                            <CheckBox x:Name="MinimizeToTrayCheck"
+                                                      Content="Minimize to system tray"
+                                                      Checked="SettingsChanged" Unchecked="SettingsChanged"/>
+                                            <CheckBox x:Name="BreachCheckBox"
+                                                      Content="Enable HIBP breach checks (k-anonymity)"
+                                                      Checked="SettingsChanged" Unchecked="SettingsChanged"/>
+                                        </WrapPanel>
+                                        <WrapPanel>
+                                            <Button Content="Calibrate KDF" Click="CalibrateKdf_Click"/>
+                                            <Button Content="Change Master Password" Click="ChangeMasterPassword_Click"/>
+                                            <Button Content="Recovery Sheet" Click="RecoverySheet_Click"/>
+                                            <Button Content="Windows Hello" Click="WindowsHello_Click"/>
+                                            <Button Content="Manage Tags" Click="ManageTags_Click"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Data -->
+                                <Border Background="{DynamicResource PanelBackground}" CornerRadius="12"
+                                        Padding="22,20" Margin="0,0,0,14">
+                                    <StackPanel>
+                                        <TextBlock Text="Data" FontSize="14" FontWeight="SemiBold"
+                                                   Margin="0,0,0,14"/>
+                                        <WrapPanel>
+                                            <Button Content="Save Settings" Style="{StaticResource PrimaryButton}"
+                                                    Click="SaveSettings_Click"/>
+                                            <Button Content="Encrypted Backup" Click="EncryptedBackup_Click"/>
+                                            <Button Content="Import Backup" Click="ImportBackup_Click"/>
+                                            <Button Content="Import CSV" Click="CsvImport_Click"/>
+                                            <Button Content="CSV Export" Click="CsvExport_Click"/>
+                                        </WrapPanel>
+                                        <TextBlock x:Name="SettingsStatusText"
+                                                   Foreground="{DynamicResource TextMuted}"
+                                                   FontSize="12" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </TabItem>
+
+                </TabControl>
+
+                <!-- Busy overlay for async operations (CSV import, breach scan, backup) -->
+                <Border x:Name="BusyOverlay" Visibility="Collapsed" Background="#CC000000" Panel.ZIndex="99">
+                    <Border Background="{DynamicResource PanelBackground}" CornerRadius="14" Padding="32,28"
+                            MaxWidth="360" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#000000" BlurRadius="50" Opacity="0.6" ShadowDepth="0"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock x:Name="BusyText" Text="Working..." FontSize="15" FontWeight="SemiBold"
+                                       HorizontalAlignment="Center" Margin="0,0,0,6"/>
+                            <TextBlock x:Name="BusyProgressText" Text=""
+                                       Foreground="{DynamicResource TextMuted}" FontSize="12"
+                                       HorizontalAlignment="Center" Margin="0,0,0,18"/>
+                            <Button x:Name="CancelScanButton" Content="Cancel"
+                                    Style="{StaticResource DangerButton}"
+                                    Visibility="Collapsed"
+                                    Click="CancelScan_Click"
+                                    HorizontalAlignment="Center" Margin="0"/>
+                        </StackPanel>
+                    </Border>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- ─── STATUS BAR ─── -->
+        <Border Grid.Row="1" Background="{DynamicResource SidebarBg}"
+                BorderBrush="{DynamicResource InputBorder}" BorderThickness="0,1,0,0"
+                Padding="20,7">
+            <TextBlock x:Name="FooterText" Foreground="{DynamicResource TextMuted}" FontSize="11"/>
+        </Border>
+    </Grid>
+</Window>

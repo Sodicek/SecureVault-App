@@ -1,0 +1,61 @@
+# Build output
+**/bin/
+**/obj/
+**/publish/
+out/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.pidb
+*.booproj
+*.svr
+*.userprefs
+
+# Rider
+.idea/
+
+# JetBrains Rider
+*.sln.iml
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+!**/packages/repositories.config
+*.nuget.props
+*.nuget.targets
+
+# MSBuild
+project.lock.json
+project.fragment.lock.json
+
+# Publish profiles output
+**/Properties/PublishProfiles/*.pubxml.user
+
+# Test results
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+# Vault and app data — never commit personal vault files
+*.svlt
+AppPreferences.json
+appsettings.*.json
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# dotnet tools
+.dotnet/
+.dotnet-tools.json
+
+# Logs
+*.log
